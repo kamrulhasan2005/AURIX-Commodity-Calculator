@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseBajusHtml, parseYahooChartResponse } from './bajus.mjs';
+import { parseBajusHtml, parseBajusInfoHtml, parseYahooChartResponse } from './bajus.mjs';
 
 describe('BAJUS HTML Price Parser', () => {
   it('extracts official gold and silver rates from BAJUS HTML tables', () => {
@@ -72,5 +72,21 @@ describe('BAJUS HTML Price Parser', () => {
     );
     expect(oilParsed.symbol).toBe('CL=F');
     expect(oilParsed.currentPriceUsdOz).toBe(86.04);
+  });
+
+  it('parses bajus.info fallback HTML table cleanly', () => {
+    const html = `
+      <tr data-metal="gold" data-karat="22" data-bhori="202,079" data-gram="17,325" data-chg="-1,574"></tr>
+      <tr data-metal="gold" data-karat="trad" data-bhori="135,127" data-gram="11,585" data-chg="-1,050"></tr>
+      <tr data-metal="silver" data-karat="22" data-bhori="3,208" data-gram="275" data-chg="0"></tr>
+      <tr data-metal="silver" data-karat="trad" data-bhori="1,983" data-gram="170" data-chg="0"></tr>
+      <p>As of 1 December 2026, 22K gold</p>
+    `;
+    const parsed = parseBajusInfoHtml(html);
+    expect(parsed.rateDate).toBe('1 December 2026');
+    expect(parsed.gold['22K'].pricePerGram).toBe(17325);
+    expect(parsed.gold.sanatan.pricePerGram).toBe(11585);
+    expect(parsed.silver['silver-22k'].pricePerGram).toBe(275);
+    expect(parsed.silver['silver-sanatan'].pricePerGram).toBe(170);
   });
 });

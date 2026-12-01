@@ -50,7 +50,9 @@ interface AppContextValue {
   t: TranslationStrings;
   setLanguage: (lang: Language) => Promise<void>;
   updateSettings: (partial: Partial<AppSettings>) => Promise<void>;
-  fetchLatestBajusPrices: () => Promise<{ ok: boolean; rateDate?: string | null; error?: string }>;
+  fetchLatestBajusPrices: (
+    force?: boolean
+  ) => Promise<{ ok: boolean; rateDate?: string | null; error?: string }>;
   updateGoldPrice: (item: GoldPriceItem) => Promise<void>;
   upsertSilverGrade: (item: SilverGradeItem) => Promise<void>;
   removeSilverGrade: (gradeId: string) => Promise<void>;
@@ -109,11 +111,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, []);
 
-  const fetchLatestBajusPrices = useCallback(async () => {
+  const fetchLatestBajusPrices = useCallback(async (force = false) => {
     setFetchingPrices(true);
     setPriceFetchError(null);
     try {
-      const response = await fetch('/api/bajus-price', { cache: 'no-store' });
+      const endpoint = force ? '/api/bajus-price?force=1' : '/api/bajus-price';
+      const response = await fetch(endpoint, { cache: 'no-store' });
       const contentType = response.headers.get('content-type') ?? '';
       if (!response.ok || !contentType.includes('application/json')) {
         throw new Error(`HTTP ${response.status}`);

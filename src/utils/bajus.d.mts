@@ -51,6 +51,7 @@ export interface MarketChartResponse {
 }
 
 export function parseBajusHtml(html: string): BajusPriceResponse;
+export function parseBajusInfoHtml(html: string): BajusPriceResponse;
 export function fetchUsdToBdt(): Promise<UsdRateInfo>;
 export function fetchBajusPrices(forceRefresh?: boolean): Promise<BajusPriceResponse>;
 export function parseYahooChartResponse(

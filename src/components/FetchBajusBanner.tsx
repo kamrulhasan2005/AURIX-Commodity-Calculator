@@ -10,7 +10,7 @@ export const FetchBajusBanner: React.FC = () => {
 
   const handleFetch = async () => {
     setFeedback(null);
-    const res = await fetchLatestBajusPrices();
+    const res = await fetchLatestBajusPrices(true);
     if (res.ok) {
       setFeedback({
         type: 'success',

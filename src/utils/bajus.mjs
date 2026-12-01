@@ -1,10 +1,18 @@
 const BAJUS_URL = 'https://www.bajus.org/gold-price';
+const BAJUS_FALLBACK_URL = 'https://bajus.info/';
 const USD_RATE_URL = 'https://open.er-api.com/v6/latest/USD';
 const GOLD_OZ_URL = 'https://api.gold-api.com/price/XAU';
 const SILVER_OZ_URL = 'https://api.gold-api.com/price/XAG';
 const GRAMS_PER_BHORI = 11.664;
-const FETCH_TIMEOUT_MS = 5000;
+const FETCH_TIMEOUT_MS = 7500;
 const PRICE_CACHE_TTL_MS = 90_000;
+
+const BROWSER_HEADERS = {
+  'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+  Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'en-US,en;q=0.9,bn;q=0.8',
+};
 
 let cachedPrices = null;
 let cachedPricesAt = 0;
@@ -106,6 +114,86 @@ export function parseBajusHtml(html) {
   };
 }
 
+export function parseBajusInfoHtml(html) {
+  const gold = {};
+  const silver = {};
+  const rowRegex =
+    /<tr[^>]*data-metal=["'](gold|silver)["'][^>]*data-karat=["']([^"']+)["'][^>]*data-bhori=["']([^"']+)["'][^>]*data-gram=["']([^"']+)["'][^>]*>/gi;
+
+  let m;
+  while ((m = rowRegex.exec(html)) !== null) {
+    const metal = m[1].toLowerCase();
+    const karat = m[2].toLowerCase();
+    const perGram = Number(m[4].replace(/,/g, ''));
+    if (!Number.isFinite(perGram) || perGram <= 0) continue;
+
+    const rateObj = {
+      pricePerGram: perGram,
+      pricePerBhori: roundTo(perGram * GRAMS_PER_BHORI, 2),
+    };
+
+    if (metal === 'gold') {
+      if (karat === '24') gold['24K'] = rateObj;
+      else if (karat === '22') gold['22K'] = rateObj;
+      else if (karat === '21') gold['21K'] = rateObj;
+      else if (karat === '18') gold['18K'] = rateObj;
+      else if (karat === 'trad') gold.sanatan = rateObj;
+    } else if (metal === 'silver') {
+      if (karat === '22') silver['silver-22k'] = rateObj;
+      else if (karat === '21') silver['silver-21k'] = rateObj;
+      else if (karat === '18') silver['silver-18k'] = rateObj;
+      else if (karat === 'trad') silver['silver-sanatan'] = rateObj;
+    }
+  }
+
+  const dateMatch = html.match(/As of\s+([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})/i);
+  const rateDate = dateMatch ? dateMatch[1] : null;
+
+  return {
+    source: 'BAJUS',
+    sourceUrl: BAJUS_FALLBACK_URL,
+    rateDate,
+    fetchedAt: new Date().toISOString(),
+    gold,
+    silver,
+  };
+}
+
+async function fetchBajusTableRates() {
+  const [primary, fallback] = await Promise.allSettled([
+    (async () => {
+      const response = await fetch(BAJUS_URL, {
+        headers: BROWSER_HEADERS,
+        signal: withTimeoutSignal(),
+      });
+      if (!response.ok) throw new Error(`BAJUS HTTP ${response.status}`);
+      const html = await response.text();
+      const parsed = parseBajusHtml(html);
+      if (Object.keys(parsed.gold).length === 0 && Object.keys(parsed.silver).length === 0) {
+        throw new Error('Could not parse rates from bajus.org');
+      }
+      return parsed;
+    })(),
+    (async () => {
+      const response = await fetch(BAJUS_FALLBACK_URL, {
+        headers: BROWSER_HEADERS,
+        signal: withTimeoutSignal(),
+      });
+      if (!response.ok) throw new Error(`BAJUS fallback HTTP ${response.status}`);
+      const html = await response.text();
+      const parsed = parseBajusInfoHtml(html);
+      if (Object.keys(parsed.gold).length === 0 && Object.keys(parsed.silver).length === 0) {
+        throw new Error('Could not parse rates from bajus.info');
+      }
+      return parsed;
+    })(),
+  ]);
+
+  if (primary.status === 'fulfilled') return primary.value;
+  if (fallback.status === 'fulfilled') return fallback.value;
+  throw primary.reason ?? fallback.reason ?? new Error('Failed to fetch BAJUS prices');
+}
+
 export async function fetchUsdToBdt() {
   const response = await fetch(USD_RATE_URL, {
     headers: { Accept: 'application/json' },
@@ -181,24 +269,7 @@ export async function fetchBajusPrices(forceRefresh = false) {
 
   const [bajusResult, usdResult, goldOzResult, silverOzResult, oilResult] =
     await Promise.allSettled([
-      (async () => {
-        const response = await fetch(BAJUS_URL, {
-          headers: {
-            'User-Agent': 'Fahad-Jewellery-App/1.0',
-            Accept: 'text/html,application/xhtml+xml',
-          },
-          signal: withTimeoutSignal(),
-        });
-        if (!response.ok) {
-          throw new Error(`BAJUS responded with HTTP ${response.status}`);
-        }
-        const html = await response.text();
-        const parsed = parseBajusHtml(html);
-        if (Object.keys(parsed.gold).length === 0 && Object.keys(parsed.silver).length === 0) {
-          throw new Error('Could not parse gold/silver rates from BAJUS page.');
-        }
-        return parsed;
-      })(),
+      fetchBajusTableRates(),
       fetchUsdToBdt(),
       fetchSpotMetalUsd(GOLD_OZ_URL),
       fetchSpotMetalUsd(SILVER_OZ_URL),
