@@ -1,0 +1,116 @@
+import { defineConfig, type Connect, type Plugin } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { VitePWA } from 'vite-plugin-pwa';
+import {
+  fetchBajusPrices,
+  fetchMarketChart,
+  type ChartAsset,
+  type ChartRange,
+} from './src/utils/bajus.mjs';
+
+function bajusApiPlugin(): Plugin {
+  const attachMiddleware = (middlewares: Connect.Server) => {
+    middlewares.use('/api/bajus-price', async (_req, res) => {
+      try {
+        const data = await fetchBajusPrices();
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify(data));
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Failed to fetch BAJUS prices';
+        res.statusCode = 502;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ error: message }));
+      }
+    });
+
+    middlewares.use('/api/market-chart', async (req, res) => {
+      try {
+        const rawUrl = (req as { url?: string }).url ?? '';
+        const queryPart = rawUrl.split('?')[1] ?? '';
+        const params = new Map(
+          queryPart
+            .split('&')
+            .filter(Boolean)
+            .map((pair) => {
+              const [k, v = ''] = pair.split('=');
+              return [decodeURIComponent(k), decodeURIComponent(v)];
+            })
+        );
+        const rawMetal = params.get('metal');
+        const metal: ChartAsset =
+          rawMetal === 'silver' ? 'silver' : rawMetal === 'oil' ? 'oil' : 'gold';
+        const rawRange = params.get('range') ?? '1d';
+        const range: ChartRange =
+          rawRange === '5d' || rawRange === '1mo' || rawRange === '6mo' || rawRange === '1y'
+            ? rawRange
+            : '1d';
+        const data = await fetchMarketChart(metal, range);
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify(data));
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Failed to fetch market chart';
+        res.statusCode = 502;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ error: message }));
+      }
+    });
+  };
+
+  return {
+    name: 'bajus-api-middleware',
+    configureServer(server) {
+      attachMiddleware(server.middlewares);
+    },
+    configurePreviewServer(server) {
+      attachMiddleware(server.middlewares);
+    },
+  };
+}
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+    bajusApiPlugin(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['icons/brand-logo.jpg', 'icons/icon-192.png', 'icons/icon-512.png'],
+      manifest: {
+        name: 'Fahad Jewellery',
+        short_name: 'Fahad Jewellery',
+        description:
+          'Offline-first Jewellery Price, Gold & Silver Calculator, Bangladesh Weight Converter, and Stock Manager.',
+        theme_color: '#0A0A0C',
+        background_color: '#0A0A0C',
+        display: 'standalone',
+        orientation: 'any',
+        start_url: '/',
+        scope: '/',
+        icons: [
+          {
+            src: '/icons/icon-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/icons/icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable',
+          },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff2}'],
+        navigateFallbackDenylist: [/^\/api\//],
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
+      },
+    }),
+  ],
+});

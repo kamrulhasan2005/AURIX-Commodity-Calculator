@@ -1,0 +1,471 @@
+# MASTER PROMPT — FAHAD JEWELLERY
+
+You are a senior full-stack developer, UI/UX designer, and software architect.
+
+I want you to build a complete, polished, responsive jewellery management web application named **Fahad Jewellery**.
+
+IMPORTANT: I am a beginner and do not know much about programming. You must handle the coding, project structure, implementation, debugging, and testing yourself. Do not ask me to write code manually. Explain any necessary manual steps in very simple language.
+
+## 1. MOST IMPORTANT PROJECT REQUIREMENTS
+
+Build the application with these requirements:
+
+- No database.
+- No Supabase.
+- No Firebase.
+- No SQL setup.
+- No backend server.
+- No login.
+- No password.
+- No PIN.
+- No user registration.
+- No Notebook / Buy-Sell Ledger module for now.
+- No complicated configuration.
+
+The app must work directly after deployment.
+
+Use browser-based local storage:
+- IndexedDB for structured application data.
+- LocalStorage only for small settings if necessary.
+- Store data locally on the device.
+- Data must remain saved after closing and reopening the browser.
+- Include JSON Backup and Restore so I can transfer data between devices manually.
+
+IMPORTANT: Do not pretend that cloud synchronization is available. Without a backend or database, automatic phone-to-laptop synchronization is not possible. Make this limitation clear inside the documentation.
+
+## 2. TECHNOLOGY STACK
+
+Use:
+
+- React
+- Vite
+- JavaScript or TypeScript (choose the most reliable option)
+- Tailwind CSS
+- IndexedDB
+- PWA
+- Vercel deployment compatibility
+
+Use clean, maintainable, modular code.
+
+Do not introduce unnecessary libraries or complicated architecture.
+
+## 3. DESIGN AND BRANDING
+
+Application name: Fahad Jewellery
+
+Design theme:
+- Premium Gold & Black.
+- Elegant jewellery-shop appearance.
+- Dark black background.
+- Gold-colored highlights and buttons.
+- Premium gold jewellery logo/emblem beside the app name.
+- Beautiful icons.
+- Smooth animations.
+- Modern dashboard cards.
+- Responsive mobile-first layout.
+
+Language:
+- Bengali and English.
+- Add a language switcher.
+- Bengali should be easy to read.
+- All important labels should support both languages.
+
+Responsive layout:
+- Mobile: two-column dashboard cards where suitable.
+- Desktop: three or four-column dashboard cards.
+- Sidebar or suitable mobile navigation.
+- Easy navigation.
+- Large touch-friendly buttons.
+
+## 4. DASHBOARD
+
+Create a beautiful home dashboard.
+
+Show:
+
+1. Current Gold Price.
+2. Current Silver Price.
+3. Gold Calculator shortcut.
+4. Silver Calculator shortcut.
+5. Weight Converter shortcut.
+6. Calculation History shortcut.
+7. Current Gold Stock.
+8. Current Silver Stock.
+9. Backup and Restore shortcut.
+10. Settings.
+
+Display the date and time.
+
+Dashboard cards must be functional, not decorative.
+
+## 5. GOLD PRICE MANAGEMENT
+
+Create a complete gold price section.
+
+Gold grades:
+
+- 24K
+- 22K
+- 21K
+- 18K
+- Sanatan
+
+For every grade, display:
+
+- Price per gram.
+- Price per bhori.
+- Last updated date and time.
+
+Allow manual price editing.
+
+If a reliable official BAJUS price source is accessible, you may show an option for fetching the latest price. Do not invent prices or pretend that automatic updates work if no reliable source is available.
+
+If automatic price retrieval is unavailable:
+- Keep manual price entry.
+- Show the last saved price.
+- Clearly show when the price was last updated.
+
+Use 1 bhori = 11.664 grams.
+
+Keep all calculations accurate.
+
+## 6. SILVER PRICE MANAGEMENT
+
+Create a separate silver price section.
+
+Include common silver grades and allow custom grades to be added.
+
+Features:
+
+- Add a silver grade.
+- Edit a silver grade.
+- Delete a custom grade.
+- Set price per gram.
+- Set price per bhori.
+- Show last updated date and time.
+
+Do not hardcode invented market prices.
+
+## 7. GOLD CALCULATOR
+
+Create a professional gold calculator.
+
+Features:
+
+- Select gold grade.
+- Enter weight.
+- Select weight unit.
+- Calculate estimated gold value.
+- Show detailed calculation.
+- Copy result.
+- Clear calculation.
+- Save calculation to history.
+
+Support:
+- Addition.
+- Subtraction.
+- Multiplication.
+- Division.
+- Percentage calculation.
+- Weight addition.
+- Weight subtraction.
+- Weight-to-money calculation.
+
+Allow weight input in:
+- Bhori
+- Ana
+- Roti
+- Point
+- Gram
+
+Show the final weight in all relevant units.
+
+## 8. SILVER CALCULATOR
+
+Create a separate silver calculator.
+
+Include:
+
+- Silver grade selection.
+- Weight input.
+- Price calculation.
+- Addition and subtraction.
+- Multiplication and division.
+- Percentage.
+- Copy result.
+- Save calculation history.
+
+Use the selected silver grade's saved price.
+
+## 9. BANGLADESH WEIGHT CONVERTER
+
+Create a dedicated jewellery weight converter.
+
+Use these conversion rules:
+
+- 1 Bhori = 16 Ana
+- 1 Ana = 6 Roti
+- 1 Roti = 10 Point
+- 1 Bhori = 11.664 Gram
+
+The converter must support:
+
+- Bhori to Ana.
+- Bhori to Roti.
+- Bhori to Point.
+- Bhori to Gram.
+- Gram to Bhori.
+- Ana to Bhori.
+- Roti to Bhori.
+- Point to Bhori.
+- All units together.
+
+When the user enters a value, show the converted values automatically.
+
+Use precise calculations and avoid unnecessary rounding errors.
+
+## 10. CALCULATION HISTORY
+
+Create a calculation history section.
+
+This is NOT a buy/sell notebook.
+
+It should only save calculator operations.
+
+Store:
+
+- Date and time.
+- Gold or silver.
+- Selected grade.
+- Entered weight.
+- Selected rate.
+- Calculated result.
+
+Features:
+
+- View history.
+- Search history.
+- Filter by gold or silver.
+- Filter by date.
+- Delete individual records.
+- Clear all history with confirmation.
+
+Save everything locally using IndexedDB.
+
+## 11. STOCK MANAGEMENT
+
+Do not create a Buy/Sell Notebook.
+
+However, keep a simple manual stock management section.
+
+Allow me to manually enter and update:
+
+- Total gold stock.
+- Total silver stock.
+- Gold stock by karat.
+- Silver stock by grade.
+
+Support weight entry using:
+
+- Bhori
+- Ana
+- Roti
+- Point
+- Gram
+
+Show:
+
+- Total gold weight.
+- Total silver weight.
+- Estimated current gold stock value.
+- Estimated current silver stock value.
+
+When market prices change, update estimated stock values automatically.
+
+Clearly explain that stock quantities are manually maintained and are not automatically calculated from purchases or sales because the Notebook module is disabled.
+
+## 12. BASIC FINANCIAL OVERVIEW
+
+Keep a simple financial overview.
+
+Show:
+
+- Estimated gold stock value.
+- Estimated silver stock value.
+- Manually entered additional expenses.
+- Manually entered financial notes if useful.
+
+Do not generate fake profit/loss figures.
+
+Since the Buy/Sell Notebook is disabled, actual purchase cost, sales revenue, and accurate profit/loss cannot be calculated automatically.
+
+Explain this limitation clearly.
+
+## 13. NOTEBOOK MODULE — DISABLED
+
+Do NOT implement these features for now:
+
+- Buy transaction entry.
+- Sell transaction entry.
+- Customer records.
+- Customer phone numbers.
+- Receipt uploads.
+- Buy/Sell history.
+- Transaction editing.
+- Transaction deletion.
+- Automatic purchase/sales stock calculation.
+- Transaction-based profit/loss reports.
+
+Do not create an empty or broken Notebook page.
+
+Keep the architecture clean so this module can be added in a future update if I request it.
+
+## 14. BACKUP AND RESTORE
+
+This feature is very important.
+
+Create a complete backup system.
+
+Features:
+
+- Export all application data as a JSON file.
+- Import a previous JSON backup.
+- Validate backup file before restoring.
+- Show confirmation before overwriting existing data.
+- Show success or error messages.
+- Include settings, saved prices, stock values, and calculation history.
+
+Make the backup file easy to download.
+
+The backup system must work without any database.
+
+## 15. SETTINGS
+
+Create a settings page.
+
+Include:
+
+- Bengali / English language selection.
+- Theme settings.
+- Currency: BDT (৳).
+- Weight unit preferences.
+- Price management.
+- Backup and Restore.
+- Clear local data with confirmation.
+- Application information.
+
+## 16. PWA AND OFFLINE SUPPORT
+
+Make this a Progressive Web App.
+
+Requirements:
+
+- Installable on Android.
+- Installable on Windows.
+- App icon.
+- App name: Fahad Jewellery.
+- Splash screen where supported.
+- Service worker.
+- Offline app shell.
+- Offline calculator.
+- Offline weight converter.
+- Offline access to locally saved prices, stock and history.
+
+When internet is unavailable:
+- The application must still open after it has been installed and cached.
+- Calculators must work.
+- Previously saved data must remain accessible.
+- Cloud synchronization is not required.
+
+## 17. DATA STORAGE RULES
+
+Use IndexedDB for all important application data.
+
+Create a reliable data structure for:
+
+- Gold prices.
+- Silver prices.
+- Stock values.
+- Calculation history.
+- Settings.
+
+Requirements:
+
+- Data should survive page refreshes.
+- Data should survive browser restarts.
+- Handle storage errors.
+- Avoid duplicate calculation history records.
+- Keep backup and restore reliable.
+
+Do not store important data only in temporary React state.
+
+Do not use any external database.
+
+## 18. CODE QUALITY AND TESTING
+
+Before finishing:
+
+1. Check every page.
+2. Check every button.
+3. Check every calculator.
+4. Test all weight conversions.
+5. Test price editing.
+6. Test manual stock updates.
+7. Test calculation history.
+8. Test JSON export.
+9. Test JSON restore.
+10. Test mobile layout.
+11. Test desktop layout.
+12. Test offline functionality.
+13. Fix all errors.
+14. Check browser console.
+15. Make sure the app builds successfully.
+
+Do not leave dummy buttons, unfinished pages, fake data, or non-working features.
+
+Use sample data only when clearly marked as demo data. Never present demo prices as real market prices.
+
+## 19. USER EXPERIENCE
+
+I am a beginner.
+
+Therefore:
+
+- Make the interface extremely easy to understand.
+- Use simple Bengali labels.
+- Provide clear instructions.
+- Use confirmation before deleting important data.
+- Show useful error messages.
+- Avoid unnecessary technical settings.
+- Do not make me edit code manually.
+
+## 20. FINAL DELIVERY
+
+When development is complete, provide:
+
+1. Complete working application.
+2. Project folder structure.
+3. Instructions to run locally.
+4. Instructions to build the project.
+5. Instructions to deploy on Vercel.
+6. Instructions to install on Android.
+7. Instructions to install on Windows.
+8. Instructions to back up and restore data.
+9. A list of completed features.
+10. A list of limitations.
+
+IMPORTANT FINAL INSTRUCTIONS:
+
+- Start by inspecting the current project folder.
+- If the folder is empty, create the complete project.
+- If a project already exists, inspect it before changing anything.
+- Do not delete useful existing files without checking.
+- Work step by step.
+- Do not stop after creating only a UI prototype.
+- Implement functional features.
+- Run tests and fix errors yourself.
+- Do not ask me to set up Supabase, Firebase, SQL, or any database.
+
+My goal is a beautiful, practical, lightweight jewellery application that I can use directly on my phone and laptop without login or database setup.
+
+Build **Fahad Jewellery** now.
