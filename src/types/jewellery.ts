@@ -1,0 +1,122 @@
+export type Language = 'bn' | 'en';
+
+export type WeightUnit = 'bhori' | 'ana' | 'roti' | 'point' | 'gram';
+
+export type GoldGradeId = '24K' | '22K' | '21K' | '18K' | 'sanatan';
+
+export type MetalType = 'gold' | 'silver';
+
+export type NavSection =
+  | 'dashboard'
+  | 'gold-price'
+  | 'silver-price'
+  | 'crude-oil-price'
+  | 'market-graph'
+  | 'gold-calculator'
+  | 'silver-calculator'
+  | 'weight-converter'
+  | 'history'
+  | 'stock'
+  | 'financial'
+  | 'backup'
+  | 'settings'
+  | 'help';
+
+export interface GoldPriceItem {
+  id: GoldGradeId;
+  nameEn: string;
+  nameBn: string;
+  purityLabel: string;
+  pricePerBhori: number;
+  pricePerGram: number;
+  updatedAt: string | null;
+}
+
+export interface SilverGradeItem {
+  id: string;
+  nameEn: string;
+  nameBn: string;
+  isCustom: boolean;
+  pricePerBhori: number;
+  pricePerGram: number;
+  updatedAt: string | null;
+}
+
+export interface WeightComponents {
+  bhori: number;
+  ana: number;
+  roti: number;
+  point: number;
+}
+
+export interface WeightConversionResult {
+  grams: number;
+  bhori: number;
+  ana: number;
+  roti: number;
+  point: number;
+  decomposed: WeightComponents & { remainderPoints: number };
+}
+
+export interface StockEntry {
+  gradeId: string;
+  metal: MetalType;
+  weightGrams: number;
+  updatedAt: string | null;
+}
+
+export interface CalculationHistoryRecord {
+  id: string;
+  fingerprint: string;
+  createdAt: string;
+  metal: MetalType;
+  gradeId: string;
+  gradeLabelEn: string;
+  gradeLabelBn: string;
+  inputWeightText: string;
+  weightGrams: number;
+  ratePerGram: number;
+  ratePerBhori: number;
+  totalAmount: number;
+  operationSummary?: string;
+}
+
+export interface ManualExpense {
+  id: string;
+  title: string;
+  amount: number;
+  date: string;
+  note: string;
+}
+
+export interface AppSettings {
+  language: Language;
+  defaultWeightUnit: WeightUnit;
+  accentTheme: 'royal-gold' | 'champagne-gold';
+  currencyCode: 'BDT';
+  currencySymbol: '৳';
+  financialNotes: string;
+  usdToBdtRate: number;
+  usdRateUpdatedAt: string | null;
+  goldOzUsd: number;
+  silverOzUsd: number;
+  ozUpdatedAt: string | null;
+  crudeOilBarrelUsd: number;
+  crudeOilUpdatedAt: string | null;
+}
+
+export interface BackupDataBundle {
+  goldPrices: GoldPriceItem[];
+  silverPrices: SilverGradeItem[];
+  stock: StockEntry[];
+  expenses: ManualExpense[];
+  history: CalculationHistoryRecord[];
+  settings: AppSettings;
+}
+
+export interface BackupPayload {
+  appName: 'Fahad Jewellery';
+  schemaVersion: 1;
+  exportedAt: string;
+  data: BackupDataBundle;
+}

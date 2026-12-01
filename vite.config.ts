@@ -11,9 +11,11 @@ import {
 
 function bajusApiPlugin(): Plugin {
   const attachMiddleware = (middlewares: Connect.Server) => {
-    middlewares.use('/api/bajus-price', async (_req, res) => {
+    middlewares.use('/api/bajus-price', async (req, res) => {
       try {
-        const data = await fetchBajusPrices();
+        const rawUrl = (req as { url?: string }).url ?? '';
+        const force = rawUrl.includes('force=1');
+        const data = await fetchBajusPrices(force);
         res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify(data));
