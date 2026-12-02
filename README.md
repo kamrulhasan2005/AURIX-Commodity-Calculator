@@ -1,6 +1,6 @@
-# Fahad Jewellery (ফাহাদ জুয়েলারি)
+# AURIX Commodity Calculator
 
-An offline-first, mobile-friendly Progressive Web App (PWA) for jewellery shops in Bangladesh — built with **React, TypeScript, Vite, Tailwind CSS, and IndexedDB** with zero external database, backend, or login setup required.
+An offline-first, mobile-friendly Progressive Web App (PWA) for commodity & jewellery shops in Bangladesh — built with **React, TypeScript, Vite, Tailwind CSS, and IndexedDB** with zero external database, backend, or login setup required.
 
 ---
 

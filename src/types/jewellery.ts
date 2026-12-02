@@ -115,7 +115,7 @@ export interface BackupDataBundle {
 }
 
 export interface BackupPayload {
-  appName: 'Fahad Jewellery';
+  appName: 'AURIX Commodity Calculator';
   schemaVersion: 1;
   exportedAt: string;
   data: BackupDataBundle;

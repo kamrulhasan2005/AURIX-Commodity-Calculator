@@ -1,9 +1,9 @@
 {
-  "name": "fahad-jewellery",
+  "name": "aurix-commodity-calculator",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Fahad Jewellery - Offline-first Jewellery Price, Calculator, Weight Converter & Stock Management PWA",
+  "description": "AURIX Commodity Calculator - Offline-first Commodity Price, Calculator, Weight Converter & Stock Management PWA",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

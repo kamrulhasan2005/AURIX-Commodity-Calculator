@@ -18,7 +18,7 @@ export interface BackupValidationResult {
 
 export function createBackupPayload(bundle: BackupDataBundle): BackupPayload {
   return {
-    appName: 'Fahad Jewellery',
+    appName: 'AURIX Commodity Calculator',
     schemaVersion: 1,
     exportedAt: new Date().toISOString(),
     data: bundle,
@@ -138,7 +138,7 @@ export function validateBackupJson(rawText: string): BackupValidationResult {
     return { valid: false, error: 'INVALID_STRUCTURE' };
   }
 
-  if (parsed.appName !== 'Fahad Jewellery') {
+  if (parsed.appName !== 'AURIX Commodity Calculator' && parsed.appName !== 'Fahad Jewellery') {
     return { valid: false, error: 'WRONG_APP' };
   }
 
@@ -171,7 +171,7 @@ export function validateBackupJson(rawText: string): BackupValidationResult {
   });
 
   const payload: BackupPayload = {
-    appName: 'Fahad Jewellery',
+    appName: 'AURIX Commodity Calculator',
     schemaVersion: 1,
     exportedAt: typeof parsed.exportedAt === 'string' ? parsed.exportedAt : new Date().toISOString(),
     data: {

@@ -98,10 +98,10 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
         <div className="p-5 border-b border-[#D4AF37]/15 flex items-center gap-3">
           <BrandLogo size={44} />
           <div className="min-w-0">
-            <h1 className="font-display text-xl font-bold gold-gradient-text truncate">
+            <h1 className="font-display text-base font-bold gold-gradient-text leading-tight">
               {t.appName}
             </h1>
-            <p className="text-xs text-[#94A3B8] truncate">{t.appTagline}</p>
+            <p className="text-xs text-[#94A3B8] truncate mt-0.5">{t.appTagline}</p>
           </div>
         </div>
 
@@ -151,9 +151,11 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
             <div className="p-4 border-b border-[#D4AF37]/15 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <BrandLogo size={38} />
-                <div>
-                  <p className="font-display text-lg font-bold gold-gradient-text">{t.appName}</p>
-                  <p className="text-[11px] text-[#94A3B8]">{t.appTagline}</p>
+                <div className="min-w-0">
+                  <p className="font-display text-base font-bold gold-gradient-text leading-tight">
+                    {t.appName}
+                  </p>
+                  <p className="text-[11px] text-[#94A3B8] truncate">{t.appTagline}</p>
                 </div>
               </div>
               <button
@@ -207,7 +209,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
               </button>
               <div className="lg:hidden flex items-center gap-2 min-w-0">
                 <BrandLogo size={32} />
-                <span className="font-display font-bold text-base gold-gradient-text truncate">
+                <span className="font-display font-bold text-sm sm:text-base gold-gradient-text leading-tight line-clamp-2">
                   {t.appName}
                 </span>
               </div>

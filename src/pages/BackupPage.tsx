@@ -34,7 +34,7 @@ export const BackupPage: React.FC = () => {
       const dateStr = new Date().toISOString().slice(0, 10);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `fahad-jewellery-backup-${dateStr}.json`;
+      a.download = `aurix-commodity-calculator-backup-${dateStr}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

@@ -249,8 +249,8 @@ export interface TranslationStrings {
 
 export const TRANSLATIONS: Record<Language, TranslationStrings> = {
   bn: {
-    appName: 'ফাহাদ জুয়েলারি',
-    appTagline: 'গহনা হিসাব ও স্টক ম্যানেজমেন্ট',
+    appName: 'AURIX Commodity Calculator',
+    appTagline: 'গহনা ও কমোডিটি হিসাব ও স্টক ম্যানেজমেন্ট',
     offlineBadge: 'অফলাইন মোড চালু',
     onlineBadge: 'অনলাইন (লোকাল সেভ)',
     languageLabel: 'ভাষা',
@@ -308,7 +308,7 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
       noData: 'কোনো তথ্য পাওয়া যায়নি',
     },
     dashboard: {
-      welcomeTitle: 'স্বাগতম, ফাহাদ জুয়েলারি',
+      welcomeTitle: 'স্বাগতম, AURIX Commodity Calculator',
       welcomeSubtitle: 'ইন্টারনেট ও লগইন ছাড়াই আপনার ডিভাইসে নিরাপদ গহনা হিসাব',
       currentGoldPrice: 'বর্তমান সোনার দাম (২২ ক্যারেট)',
       currentSilverPrice: 'বর্তমান রুপার দাম',
@@ -494,12 +494,13 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
       exportBtn: 'JSON ব্যাকআপ ডাউনলোড করুন',
       exportSuccess: 'ব্যাকআপ ফাইল সফলভাবে ডাউনলোড হয়েছে!',
       importTitle: 'ব্যাকআপ থেকে পুনরুদ্ধার (Restore)',
-      importDesc: 'পূর্বে ডাউনলোড করা Fahad Jewellery JSON ফাইলটি নির্বাচন করুন।',
+      importDesc: 'পূর্বে ডাউনলোড করা AURIX Commodity Calculator JSON ফাইলটি নির্বাচন করুন।',
       importBtn: 'JSON ফাইল বেছে নিন',
       confirmOverwrite:
         'সতর্কতা: রিস্টোর করলে বর্তমান ডিভাইসের সব ডাটা মুছে গিয়ে ব্যাকআপ ফাইলের ডাটা বসে যাবে। আপনি কি এগিয়ে যেতে চান?',
       restoreSuccess: 'সব ডাটা সফলভাবে রিস্টোর হয়েছে!',
-      invalidFileError: 'ব্যাকআপ ফাইলটি সঠিক নয় বা ক্ষতিগ্রস্ত হয়েছে। দয়া করে সঠিক Fahad Jewellery JSON ফাইল দিন।',
+      invalidFileError:
+        'ব্যাকআপ ফাইলটি সঠিক নয় বা ক্ষতিগ্রস্ত হয়েছে। দয়া করে সঠিক AURIX Commodity Calculator JSON ফাইল দিন।',
     },
     settings: {
       title: 'অ্যাপ সেটিংস',
@@ -519,13 +520,13 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
       dataCleared: 'সকল লোকাল ডাটা রিসেট করা হয়েছে।',
       appInfoTitle: 'অ্যাপ সম্পর্কে তথ্য',
       appInfoDesc:
-        'Fahad Jewellery v1.0 — ১০০% অফলাইন-সমর্থিত ওয়েব অ্যাপ (PWA)। কোনো লগইন, পাসওয়ার্ড বা ডাটাবেস ছাড়াই ব্রাউজারের IndexedDB-তে ডাটা সংরক্ষিত থাকে।',
+        'AURIX Commodity Calculator v1.0 — ১০০% অফলাইন-সমর্থিত ওয়েব অ্যাপ (PWA)। কোনো লগইন, পাসওয়ার্ড বা ডাটাবেস ছাড়াই ব্রাউজারের IndexedDB-তে ডাটা সংরক্ষিত থাকে।',
       notebookDisabledInfo: 'ক্রয়-বিক্রয় খাতা (Notebook) মডিউল আপাতত বন্ধ আছে। ভবিষ্যতে চাইলে সহজেই যুক্ত করা যাবে।',
     },
   },
   en: {
-    appName: 'Fahad Jewellery',
-    appTagline: 'Jewellery Calculator & Stock Manager',
+    appName: 'AURIX Commodity Calculator',
+    appTagline: 'Commodity Calculator & Stock Manager',
     offlineBadge: 'Offline Ready',
     onlineBadge: 'Online (Saved Locally)',
     languageLabel: 'Language',
@@ -583,7 +584,7 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
       noData: 'No records found',
     },
     dashboard: {
-      welcomeTitle: 'Welcome to Fahad Jewellery',
+      welcomeTitle: 'Welcome to AURIX Commodity Calculator',
       welcomeSubtitle: 'Offline-first jewellery pricing, calculations, and stock saved safely on your device',
       currentGoldPrice: 'Current Gold Price (22K)',
       currentSilverPrice: 'Current Silver Price',
@@ -769,12 +770,13 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
       exportBtn: 'Download JSON Backup',
       exportSuccess: 'Backup file downloaded successfully!',
       importTitle: 'Restore from Backup',
-      importDesc: 'Select a previously exported Fahad Jewellery JSON backup file.',
+      importDesc: 'Select a previously exported AURIX Commodity Calculator JSON backup file.',
       importBtn: 'Choose JSON File',
       confirmOverwrite:
         'Warning: Restoring will replace all current data on this device with the backup file data. Do you want to continue?',
       restoreSuccess: 'All data restored successfully!',
-      invalidFileError: 'Invalid or corrupted backup file. Please choose a valid Fahad Jewellery JSON backup.',
+      invalidFileError:
+        'Invalid or corrupted backup file. Please choose a valid AURIX Commodity Calculator JSON backup.',
     },
     settings: {
       title: 'Application Settings',
@@ -794,7 +796,7 @@ export const TRANSLATIONS: Record<Language, TranslationStrings> = {
       dataCleared: 'All local data has been reset.',
       appInfoTitle: 'Application Information',
       appInfoDesc:
-        'Fahad Jewellery v1.0 — 100% offline-capable Progressive Web App. Data is stored locally in IndexedDB with zero login or external database setup.',
+        'AURIX Commodity Calculator v1.0 — 100% offline-capable Progressive Web App. Data is stored locally in IndexedDB with zero login or external database setup.',
       notebookDisabledInfo:
         'The Buy/Sell Notebook module is currently disabled by design and can be added cleanly in a future update.',
     },

@@ -8,7 +8,7 @@ import {
 } from './defaults';
 
 describe('JSON Backup & Validation', () => {
-  it('validates a legitimate Fahad Jewellery backup payload including custom silver grades & history', () => {
+  it('validates a legitimate AURIX Commodity Calculator backup payload including custom silver grades & history', () => {
     const payload = createBackupPayload({
       goldPrices: DEFAULT_GOLD_PRICES,
       silverPrices: [
@@ -54,7 +54,7 @@ describe('JSON Backup & Validation', () => {
 
     const result = validateBackupJson(JSON.stringify(payload));
     expect(result.valid).toBe(true);
-    expect(result.payload?.appName).toBe('Fahad Jewellery');
+    expect(result.payload?.appName).toBe('AURIX Commodity Calculator');
     expect(result.payload?.data.goldPrices).toHaveLength(5);
     expect(result.payload?.data.silverPrices).toHaveLength(5);
     expect(result.payload?.data.history).toHaveLength(1);

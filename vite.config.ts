@@ -79,12 +79,12 @@ export default defineConfig({
     bajusApiPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/brand-logo.jpg', 'icons/icon-192.png', 'icons/icon-512.png'],
+      includeAssets: ['icons/aurix-logo.jpg', 'icons/aurix-icon-192.png', 'icons/aurix-icon-512.png'],
       manifest: {
-        name: 'Fahad Jewellery',
-        short_name: 'Fahad Jewellery',
+        name: 'AURIX Commodity Calculator',
+        short_name: 'AURIX Commodity Calculator',
         description:
-          'Offline-first Jewellery Price, Gold & Silver Calculator, Bangladesh Weight Converter, and Stock Manager.',
+          'Offline-first Commodity Price, Gold, Silver & Crude Oil Calculator, Bangladesh Weight Converter, and Stock Manager.',
         theme_color: '#0A0A0C',
         background_color: '#0A0A0C',
         display: 'standalone',
@@ -93,13 +93,13 @@ export default defineConfig({
         scope: '/',
         icons: [
           {
-            src: '/icons/icon-192.png',
+            src: '/icons/aurix-icon-192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/icons/icon-512.png',
+            src: '/icons/aurix-icon-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable',
