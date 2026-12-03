@@ -1,12 +1,24 @@
 import React, { useState } from 'react';
 import { CheckCircle2, RefreshCw, WifiOff } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { formatDateTime } from '../utils/weight';
 
 export const FetchBajusBanner: React.FC = () => {
-  const { t, lang, isOnline, fetchingPrices, bajusRateDate, fetchLatestBajusPrices } = useApp();
+  const {
+    t,
+    lang,
+    isOnline,
+    fetchingPrices,
+    bajusRateDate,
+    priceFetchError,
+    goldPrices,
+    fetchLatestBajusPrices,
+  } = useApp();
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null
   );
+
+  const lastAutoSyncAt = goldPrices.find((g) => g.id === '22K')?.updatedAt ?? null;
 
   const handleFetch = async () => {
     setFeedback(null);
@@ -36,6 +48,11 @@ export const FetchBajusBanner: React.FC = () => {
                 {lang === 'bn' ? `প্রকাশিত: ${bajusRateDate}` : `Published: ${bajusRateDate}`}
               </span>
             )}
+            {lastAutoSyncAt && (
+              <span className="text-[11px] text-[#94A3B8]">
+                • {t.common.lastUpdated}: {formatDateTime(lastAutoSyncAt, lang)}
+              </span>
+            )}
           </div>
           <p className="text-xs text-[#CBD5E1]">{t.prices.manualSourceNote}</p>
         </div>
@@ -54,6 +71,12 @@ export const FetchBajusBanner: React.FC = () => {
           <span>{fetchingPrices ? t.prices.fetchingOnline : t.prices.fetchOnlineBtn}</span>
         </button>
       </div>
+
+      {!feedback && priceFetchError && isOnline && (
+        <div className="rounded-xl px-4 py-2.5 text-xs font-semibold flex items-center gap-2 border bg-amber-500/10 border-amber-500/30 text-amber-300">
+          <span>{t.prices.onlineError}</span>
+        </div>
+      )}
 
       {feedback && (
         <div

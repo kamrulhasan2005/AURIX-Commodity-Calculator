@@ -101,8 +101,10 @@ export function parseBajusHtml(html) {
     }
   }
 
-  const pdfDateMatch = html.match(/Gold\s*Price\/([^"'<>\s]+)\.pdf/i);
-  const rateDate = pdfDateMatch ? pdfDateMatch[1] : null;
+  const pdfDateMatch = html.match(/Gold\s*Price\/([^"'<>]+?)\.pdf/i);
+  const rawPdfName = pdfDateMatch ? pdfDateMatch[1].trim() : null;
+  const rateDate =
+    rawPdfName?.match(/([0-9]{1,2}-[A-Za-z]+-[0-9]{4})/)?.[1] ?? rawPdfName;
 
   return {
     source: 'BAJUS',
@@ -146,7 +148,13 @@ export function parseBajusInfoHtml(html) {
     }
   }
 
-  const dateMatch = html.match(/As of\s+([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})/i);
+  const visibleHtml = html
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ');
+  const dateMatch =
+    visibleHtml.match(/Effective\s+from\s+([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})/i) ??
+    visibleHtml.match(/As of\s+([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4})/i);
   const rateDate = dateMatch ? dateMatch[1] : null;
 
   return {
@@ -189,7 +197,12 @@ async function fetchBajusTableRates() {
     })(),
   ]);
 
-  if (primary.status === 'fulfilled') return primary.value;
+  if (primary.status === 'fulfilled') {
+    if (!primary.value.rateDate && fallback.status === 'fulfilled' && fallback.value.rateDate) {
+      return { ...primary.value, rateDate: fallback.value.rateDate };
+    }
+    return primary.value;
+  }
   if (fallback.status === 'fulfilled') return fallback.value;
   throw primary.reason ?? fallback.reason ?? new Error('Failed to fetch BAJUS prices');
 }

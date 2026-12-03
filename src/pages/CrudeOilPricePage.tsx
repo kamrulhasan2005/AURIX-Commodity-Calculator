@@ -59,7 +59,7 @@ export const CrudeOilPricePage: React.FC<CrudeOilPricePageProps> = ({ onNavigate
           <button
             type="button"
             disabled={!isOnline || fetchingPrices}
-            onClick={() => void fetchLatestBajusPrices()}
+            onClick={() => void fetchLatestBajusPrices(true)}
             className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B38B22] hover:brightness-110 disabled:opacity-50 text-[#0A0A0C] text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
           >
             <RefreshCw className={`w-4 h-4 ${fetchingPrices ? 'animate-spin' : ''}`} />

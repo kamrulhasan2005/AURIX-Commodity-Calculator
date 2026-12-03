@@ -92,7 +92,7 @@ export const DollarRateWidget: React.FC<DollarRateWidgetProps> = ({ compact = fa
               <button
                 type="button"
                 disabled={!isOnline || fetchingPrices}
-                onClick={() => void fetchLatestBajusPrices()}
+                onClick={() => void fetchLatestBajusPrices(true)}
                 title={t.prices.fetchOnlineBtn}
                 className="px-2.5 py-1.5 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/30 disabled:opacity-45 text-[#F8E7A6] border border-[#D4AF37]/30 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
               >

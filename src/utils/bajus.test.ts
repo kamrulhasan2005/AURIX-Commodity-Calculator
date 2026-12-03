@@ -89,4 +89,26 @@ describe('BAJUS HTML Price Parser', () => {
     expect(parsed.silver['silver-22k'].pricePerGram).toBe(275);
     expect(parsed.silver['silver-sanatan'].pricePerGram).toBe(170);
   });
+
+  it('extracts BAJUS PDF date with version suffixes and ignores HTML comments in bajus.info', () => {
+    const bajusOrgHtml = `
+      <div class="report-page-title">Gold And Silver Rate <a href="https://www.bajus.org/storage/files/shares/Gold Price/2-Dec-2026 V2.pdf">View In PDF</a></div>
+      <table class="table gold-table">
+        <tr><td>22 KARAT Gold</td><td><span class="price">17,370 BDT/GRAM</span></td></tr>
+      </table>
+    `;
+    const parsedOrg = parseBajusHtml(bajusOrgHtml);
+    expect(parsedOrg.rateDate).toBe('2-Dec-2026');
+    expect(parsedOrg.gold['22K'].pricePerGram).toBe(17370);
+
+    const bajusInfoHtml = `
+      <!-- NOTE: the three cards below are the latest posts as of 1 Dec 2026 -->
+      <p>Effective from 2 December 2026 · Official BAJUS rates</p>
+      <tr data-metal="gold" data-karat="22" data-bhori="202,604" data-gram="17,370" data-chg="525"></tr>
+      <p>As of 2 December 2026, 22K gold is ৳202,604 per bhori.</p>
+    `;
+    const parsedInfo = parseBajusInfoHtml(bajusInfoHtml);
+    expect(parsedInfo.rateDate).toBe('2 December 2026');
+    expect(parsedInfo.gold['22K'].pricePerGram).toBe(17370);
+  });
 });
