@@ -20,6 +20,7 @@ import type {
   MetalType,
   ReceiptCustomerInfo,
   ReceiptData,
+  ReceiptDraftPayload,
   ReceiptLineItem,
   ReceiptPaymentMethod,
   ReceiptShopInfo,
@@ -45,8 +46,8 @@ import {
 const SHOP_STORAGE_KEY = 'aurix_receipt_shop_v1';
 
 interface ReceiptPageProps {
-  incomingItem?: ReceiptLineItem | null;
-  onConsumeIncomingItem?: () => void;
+  incomingDraft?: ReceiptDraftPayload | null;
+  onConsumeIncomingDraft?: () => void;
 }
 
 function loadSavedShop(): ReceiptShopInfo {
@@ -75,8 +76,8 @@ function createItemId(): string {
 }
 
 export const ReceiptPage: React.FC<ReceiptPageProps> = ({
-  incomingItem,
-  onConsumeIncomingItem,
+  incomingDraft,
+  onConsumeIncomingDraft,
 }) => {
   const { t, lang, goldPrices, silverPrices, history } = useApp();
 
@@ -126,20 +127,33 @@ export const ReceiptPage: React.FC<ReceiptPageProps> = ({
     });
   }, [goldPrices]);
 
-  // Accept pre-filled item from Gold/Silver Calculator
+  // Accept pre-filled draft from Gold/Silver Calculator or AI Bot
   useEffect(() => {
-    if (!incomingItem) return;
-    setItems((prev) => {
-      const hasOnlyBlankRow =
-        prev.length === 1 &&
-        !prev[0].description.trim() &&
-        prev[0].weightGrams === 0 &&
-        prev[0].makingCharge === 0 &&
-        prev[0].otherCharge === 0;
-      return hasOnlyBlankRow ? [incomingItem] : [...prev, incomingItem];
-    });
-    onConsumeIncomingItem?.();
-  }, [incomingItem, onConsumeIncomingItem]);
+    if (!incomingDraft) return;
+    if (incomingDraft.customer) {
+      setCustomer((prev) => ({
+        name: incomingDraft.customer?.name ?? prev.name,
+        phone: incomingDraft.customer?.phone ?? prev.phone,
+        address: incomingDraft.customer?.address ?? prev.address,
+      }));
+    }
+    if (incomingDraft.note) {
+      setNote(incomingDraft.note);
+    }
+    const nextItem = incomingDraft.item;
+    if (nextItem) {
+      setItems((prev) => {
+        const hasOnlyBlankRow =
+          prev.length === 1 &&
+          !prev[0].description.trim() &&
+          prev[0].weightGrams === 0 &&
+          prev[0].makingCharge === 0 &&
+          prev[0].otherCharge === 0;
+        return hasOnlyBlankRow ? [nextItem] : [...prev, nextItem];
+      });
+    }
+    onConsumeIncomingDraft?.();
+  }, [incomingDraft, onConsumeIncomingDraft]);
 
   useEffect(() => {
     if (typeof localStorage === 'undefined') return;

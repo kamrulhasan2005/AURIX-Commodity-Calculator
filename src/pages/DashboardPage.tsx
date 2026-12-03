@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
+  Bot,
   Calculator,
   CalendarClock,
   Coins,
@@ -432,11 +433,33 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
           </div>
         </button>
 
-        {/* 12. Live Market Graph Shortcut */}
+        {/* 12. AI Bot Assistant Shortcut */}
+        <button
+          type="button"
+          onClick={() => onNavigate('ai-bot')}
+          className="gold-card gold-card-hover rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between min-h-[124px] cursor-pointer col-span-2 md:col-span-1"
+        >
+          <div className="flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-[#D4AF37]/20 text-[#F8E7A6]">
+              <Bot className="w-6 h-6" />
+            </div>
+            <span className="text-xs font-semibold text-[#D4AF37]">{t.dashboard.openModule} →</span>
+          </div>
+          <div className="mt-3">
+            <h3 className="text-sm sm:text-base font-bold text-[#F5EFE6]">
+              {t.nav['ai-bot']}
+            </h3>
+            <p className="text-[11px] text-[#94A3B8] mt-0.5">
+              {lang === 'bn' ? 'দাম, ওজন হিসাব ও দ্রুত স্লিপ' : 'Ask Rates, Math & Create Slips'}
+            </p>
+          </div>
+        </button>
+
+        {/* 13. Live Market Graph Shortcut */}
         <button
           type="button"
           onClick={() => onNavigate('market-graph')}
-          className="gold-card gold-card-hover rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between min-h-[124px] cursor-pointer col-span-2 md:col-span-2"
+          className="gold-card gold-card-hover rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between min-h-[124px] cursor-pointer col-span-2 md:col-span-1"
         >
           <div className="flex items-center justify-between">
             <div className="p-3 rounded-xl bg-[#D4AF37]/15 text-[#E5C158]">

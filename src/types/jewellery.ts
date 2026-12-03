@@ -15,6 +15,7 @@ export type NavSection =
   | 'gold-calculator'
   | 'silver-calculator'
   | 'receipt'
+  | 'ai-bot'
   | 'weight-converter'
   | 'history'
   | 'stock'
@@ -152,6 +153,13 @@ export interface ReceiptData {
   paidAmount: number;
   paymentMethod: ReceiptPaymentMethod;
   note: string;
+}
+
+export interface ReceiptDraftPayload {
+  item?: ReceiptLineItem;
+  customer?: Partial<ReceiptCustomerInfo>;
+  makingCharge?: number;
+  note?: string;
 }
 
 export interface BackupPayload {

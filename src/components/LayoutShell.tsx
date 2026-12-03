@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Bot,
   Calculator,
   Coins,
   DatabaseBackup,
@@ -38,6 +39,7 @@ const NAV_ITEMS: { id: NavSection; icon: React.ComponentType<{ className?: strin
   { id: 'gold-calculator', icon: Calculator },
   { id: 'silver-calculator', icon: Calculator },
   { id: 'receipt', icon: Receipt },
+  { id: 'ai-bot', icon: Bot },
   { id: 'weight-converter', icon: Scale },
   { id: 'history', icon: History },
   { id: 'stock', icon: Package },

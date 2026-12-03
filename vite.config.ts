@@ -8,6 +8,7 @@ import {
   type ChartAsset,
   type ChartRange,
 } from './src/utils/bajus.mjs';
+import { generateCloudAiReply } from './src/utils/aiServer.mjs';
 
 function bajusApiPlugin(): Plugin {
   const attachMiddleware = (middlewares: Connect.Server) => {
@@ -57,6 +58,39 @@ function bajusApiPlugin(): Plugin {
         res.statusCode = 502;
         res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify({ error: message }));
+      }
+    });
+
+    middlewares.use('/api/ai-chat', async (req, res) => {
+      const nodeReq = req as {
+        method?: string;
+        on?: (event: string, cb: (arg?: unknown) => void) => void;
+      };
+      if (nodeReq.method !== 'POST') {
+        res.statusCode = 405;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ error: 'Method not allowed' }));
+        return;
+      }
+      try {
+        const rawBody = await new Promise<string>((resolve, reject) => {
+          const chunks: string[] = [];
+          nodeReq.on?.('data', (chunk) => {
+            chunks.push(typeof chunk === 'string' ? chunk : String(chunk ?? ''));
+          });
+          nodeReq.on?.('end', () => resolve(chunks.join('')));
+          nodeReq.on?.('error', (err) => reject(err));
+        });
+        const body = rawBody ? JSON.parse(rawBody) : {};
+        const result = await generateCloudAiReply(body);
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify(result));
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'AI request failed';
+        res.statusCode = 502;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ configured: true, error: message }));
       }
     });
   };

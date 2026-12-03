@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { FloatingAiBot } from './components/AiBotPanel';
 import { LayoutShell } from './components/LayoutShell';
 import { MetalCalculatorView } from './components/MetalCalculatorView';
 import { AppProvider, useApp } from './context/AppContext';
+import { AiBotPage } from './pages/AiBotPage';
 import { BackupPage } from './pages/BackupPage';
 import { CrudeOilPricePage } from './pages/CrudeOilPricePage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -15,14 +17,14 @@ import { SettingsPage } from './pages/SettingsPage';
 import { SilverPricePage } from './pages/SilverPricePage';
 import { StockPage } from './pages/StockPage';
 import { WeightConverterPage } from './pages/WeightConverterPage';
-import type { NavSection, ReceiptLineItem } from './types/jewellery';
+import type { NavSection, ReceiptDraftPayload, ReceiptLineItem } from './types/jewellery';
 import type { ChartAsset } from './utils/bajus.mjs';
 
 function AppRouter() {
   const { loading, storageError, t } = useApp();
   const [activeSection, setActiveSection] = useState<NavSection>('dashboard');
   const [chartAsset, setChartAsset] = useState<ChartAsset>('gold');
-  const [receiptDraftItem, setReceiptDraftItem] = useState<ReceiptLineItem | null>(null);
+  const [receiptDraft, setReceiptDraft] = useState<ReceiptDraftPayload | null>(null);
 
   const handleNavigate = (section: NavSection, nextChartAsset?: ChartAsset) => {
     if (nextChartAsset) {
@@ -32,7 +34,12 @@ function AppRouter() {
   };
 
   const handleCreateReceiptFromCalc = (item: ReceiptLineItem) => {
-    setReceiptDraftItem(item);
+    setReceiptDraft({ item });
+    setActiveSection('receipt');
+  };
+
+  const handleCreateReceiptFromAi = (draft: ReceiptDraftPayload) => {
+    setReceiptDraft(draft);
     setActiveSection('receipt');
   };
 
@@ -79,8 +86,15 @@ function AppRouter() {
       case 'receipt':
         return (
           <ReceiptPage
-            incomingItem={receiptDraftItem}
-            onConsumeIncomingItem={() => setReceiptDraftItem(null)}
+            incomingDraft={receiptDraft}
+            onConsumeIncomingDraft={() => setReceiptDraft(null)}
+          />
+        );
+      case 'ai-bot':
+        return (
+          <AiBotPage
+            onNavigate={handleNavigate}
+            onCreateReceipt={handleCreateReceiptFromAi}
           />
         );
       case 'weight-converter':
@@ -110,6 +124,11 @@ function AppRouter() {
         </div>
       )}
       {renderSection()}
+      <FloatingAiBot
+        activeSection={activeSection}
+        onNavigate={handleNavigate}
+        onCreateReceipt={handleCreateReceiptFromAi}
+      />
     </LayoutShell>
   );
 }
