@@ -10,23 +10,30 @@ import { GoldPricePage } from './pages/GoldPricePage';
 import { HelpPage } from './pages/HelpPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { MarketGraphPage } from './pages/MarketGraphPage';
+import { ReceiptPage } from './pages/ReceiptPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { SilverPricePage } from './pages/SilverPricePage';
 import { StockPage } from './pages/StockPage';
 import { WeightConverterPage } from './pages/WeightConverterPage';
-import type { NavSection } from './types/jewellery';
+import type { NavSection, ReceiptLineItem } from './types/jewellery';
 import type { ChartAsset } from './utils/bajus.mjs';
 
 function AppRouter() {
   const { loading, storageError, t } = useApp();
   const [activeSection, setActiveSection] = useState<NavSection>('dashboard');
   const [chartAsset, setChartAsset] = useState<ChartAsset>('gold');
+  const [receiptDraftItem, setReceiptDraftItem] = useState<ReceiptLineItem | null>(null);
 
   const handleNavigate = (section: NavSection, nextChartAsset?: ChartAsset) => {
     if (nextChartAsset) {
       setChartAsset(nextChartAsset);
     }
     setActiveSection(section);
+  };
+
+  const handleCreateReceiptFromCalc = (item: ReceiptLineItem) => {
+    setReceiptDraftItem(item);
+    setActiveSection('receipt');
   };
 
   if (loading) {
@@ -52,9 +59,30 @@ function AppRouter() {
       case 'market-graph':
         return <MarketGraphPage initialAsset={chartAsset} />;
       case 'gold-calculator':
-        return <MetalCalculatorView key="gold-calc" metal="gold" onNavigate={handleNavigate} />;
+        return (
+          <MetalCalculatorView
+            key="gold-calc"
+            metal="gold"
+            onNavigate={handleNavigate}
+            onCreateReceipt={handleCreateReceiptFromCalc}
+          />
+        );
       case 'silver-calculator':
-        return <MetalCalculatorView key="silver-calc" metal="silver" onNavigate={handleNavigate} />;
+        return (
+          <MetalCalculatorView
+            key="silver-calc"
+            metal="silver"
+            onNavigate={handleNavigate}
+            onCreateReceipt={handleCreateReceiptFromCalc}
+          />
+        );
+      case 'receipt':
+        return (
+          <ReceiptPage
+            incomingItem={receiptDraftItem}
+            onConsumeIncomingItem={() => setReceiptDraftItem(null)}
+          />
+        );
       case 'weight-converter':
         return <WeightConverterPage />;
       case 'history':

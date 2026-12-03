@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   Menu,
   Package,
+  Receipt,
   Scale,
   Settings,
   Sparkles,
@@ -36,6 +37,7 @@ const NAV_ITEMS: { id: NavSection; icon: React.ComponentType<{ className?: strin
   { id: 'market-graph', icon: TrendingUp },
   { id: 'gold-calculator', icon: Calculator },
   { id: 'silver-calculator', icon: Calculator },
+  { id: 'receipt', icon: Receipt },
   { id: 'weight-converter', icon: Scale },
   { id: 'history', icon: History },
   { id: 'stock', icon: Package },
@@ -94,7 +96,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
       }`}
     >
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#D4AF37]/20 bg-[#0D0D10]/95 backdrop-blur-md z-30">
+      <aside className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#D4AF37]/20 bg-[#0D0D10]/95 backdrop-blur-md z-30 no-print">
         <div className="p-5 border-b border-[#D4AF37]/15 flex items-center gap-3">
           <BrandLogo size={44} />
           <div className="min-w-0">
@@ -194,9 +196,9 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 lg:pl-72 flex flex-col min-w-0">
+      <div className="flex-1 lg:pl-72 flex flex-col min-w-0 print-main">
         {/* Top Bar */}
-        <header className="sticky top-0 z-20 border-b border-[#D4AF37]/15 bg-[#0A0A0C]/90 backdrop-blur-md px-4 sm:px-6 py-3">
+        <header className="sticky top-0 z-20 border-b border-[#D4AF37]/15 bg-[#0A0A0C]/90 backdrop-blur-md px-4 sm:px-6 py-3 no-print">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <button
@@ -273,13 +275,13 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
         </header>
 
         {/* Page Body */}
-        <main className="flex-1 px-4 sm:px-6 py-5 pb-24 lg:pb-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 px-4 sm:px-6 py-5 pb-24 lg:pb-8 max-w-7xl w-full mx-auto print-main">
           {children}
         </main>
 
         {/* Mobile Bottom Quick Navigation */}
         <nav
-          className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[#D4AF37]/20 bg-[#0D0D11]/95 backdrop-blur-md px-1.5 py-1.5"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[#D4AF37]/20 bg-[#0D0D11]/95 backdrop-blur-md px-1.5 py-1.5 no-print"
           aria-label="Quick navigation"
         >
           <div className="grid grid-cols-5 gap-1">

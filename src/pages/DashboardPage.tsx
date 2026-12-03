@@ -9,6 +9,7 @@ import {
   History,
   Info,
   Package,
+  Receipt,
   Scale,
   Settings,
   Sparkles,
@@ -409,11 +410,33 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
           </div>
         </button>
 
-        {/* 11. Live Market Graph Shortcut */}
+        {/* 11. Receipt / Slip Maker Shortcut */}
+        <button
+          type="button"
+          onClick={() => onNavigate('receipt')}
+          className="gold-card gold-card-hover rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between min-h-[124px] cursor-pointer col-span-2 md:col-span-1"
+        >
+          <div className="flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-emerald-500/15 text-emerald-300">
+              <Receipt className="w-6 h-6" />
+            </div>
+            <span className="text-xs font-semibold text-[#D4AF37]">{t.dashboard.openModule} →</span>
+          </div>
+          <div className="mt-3">
+            <h3 className="text-sm sm:text-base font-bold text-[#F5EFE6]">
+              {t.nav.receipt}
+            </h3>
+            <p className="text-[11px] text-[#94A3B8] mt-0.5">
+              {lang === 'bn' ? 'ক্রেতার স্লিপ, PDF ও PNG ডাউনলোড' : 'Customer Slip • PDF & PNG Download'}
+            </p>
+          </div>
+        </button>
+
+        {/* 12. Live Market Graph Shortcut */}
         <button
           type="button"
           onClick={() => onNavigate('market-graph')}
-          className="gold-card gold-card-hover rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between min-h-[124px] cursor-pointer col-span-2 md:col-span-3"
+          className="gold-card gold-card-hover rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between min-h-[124px] cursor-pointer col-span-2 md:col-span-2"
         >
           <div className="flex items-center justify-between">
             <div className="p-3 rounded-xl bg-[#D4AF37]/15 text-[#E5C158]">

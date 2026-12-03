@@ -14,6 +14,7 @@ export type NavSection =
   | 'market-graph'
   | 'gold-calculator'
   | 'silver-calculator'
+  | 'receipt'
   | 'weight-converter'
   | 'history'
   | 'stock'
@@ -112,6 +113,45 @@ export interface BackupDataBundle {
   expenses: ManualExpense[];
   history: CalculationHistoryRecord[];
   settings: AppSettings;
+}
+
+export interface ReceiptLineItem {
+  id: string;
+  description: string;
+  metal: MetalType | 'other';
+  gradeId?: string;
+  gradeLabel: string;
+  weightGrams: number;
+  ratePerBhori: number;
+  makingCharge: number;
+  otherCharge: number;
+}
+
+export interface ReceiptShopInfo {
+  name: string;
+  phone: string;
+  address: string;
+}
+
+export interface ReceiptCustomerInfo {
+  name: string;
+  phone: string;
+  address: string;
+}
+
+export type ReceiptPaymentMethod = 'cash' | 'bkash' | 'nagad' | 'bank';
+
+export interface ReceiptData {
+  memoNo: string;
+  issuedAt: string;
+  shop: ReceiptShopInfo;
+  customer: ReceiptCustomerInfo;
+  items: ReceiptLineItem[];
+  vatPercent: number;
+  discount: number;
+  paidAmount: number;
+  paymentMethod: ReceiptPaymentMethod;
+  note: string;
 }
 
 export interface BackupPayload {

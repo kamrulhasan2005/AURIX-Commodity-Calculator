@@ -106,3 +106,33 @@
 .animate-fade-in-up {
   animation: fadeInUp 0.28s ease-out both;
 }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #printable-receipt {
+    box-shadow: none !important;
+    border-radius: 8px !important;
+    break-inside: avoid;
+  }
+}

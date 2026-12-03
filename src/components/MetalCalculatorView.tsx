@@ -5,11 +5,12 @@ import {
   Check,
   Coins,
   Copy,
+  Receipt,
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import type { MetalType, NavSection, WeightUnit } from '../types/jewellery';
+import type { MetalType, NavSection, ReceiptLineItem, WeightUnit } from '../types/jewellery';
 import {
   bhoriPriceToGramPrice,
   calculateMetalPrice,
@@ -26,11 +27,16 @@ import { ArithmeticHelper, WeightMathHelper } from './CalculatorHelpers';
 interface MetalCalculatorViewProps {
   metal: MetalType;
   onNavigate: (section: NavSection) => void;
+  onCreateReceipt?: (item: ReceiptLineItem) => void;
 }
 
 const ALL_UNITS: WeightUnit[] = ['bhori', 'ana', 'roti', 'point', 'gram'];
 
-export const MetalCalculatorView: React.FC<MetalCalculatorViewProps> = ({ metal, onNavigate }) => {
+export const MetalCalculatorView: React.FC<MetalCalculatorViewProps> = ({
+  metal,
+  onNavigate,
+  onCreateReceipt,
+}) => {
   const { t, lang, goldPrices, silverPrices, settings, recordCalculation } = useApp();
 
   const grades = useMemo(
@@ -191,6 +197,22 @@ export const MetalCalculatorView: React.FC<MetalCalculatorViewProps> = ({ metal,
       result.duplicate ? t.calculator.duplicateHistoryInfo : t.calculator.savedToHistory
     );
     window.setTimeout(() => setHistoryFeedback(null), 3000);
+  };
+
+  const handleCreateReceipt = () => {
+    if (!activeGrade || totalGrams <= 0 || !onCreateReceipt) return;
+    const gradeLabel = lang === 'bn' ? activeGrade.nameBn : activeGrade.nameEn;
+    onCreateReceipt({
+      id: `rItem_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      description: gradeLabel,
+      metal,
+      gradeId: activeGrade.id,
+      gradeLabel,
+      weightGrams: roundTo(totalGrams, 5),
+      ratePerBhori: effectiveRatePerBhori,
+      makingCharge: percentSign === '+' ? pctAmount : 0,
+      otherCharge: 0,
+    });
   };
 
   const isGold = metal === 'gold';
@@ -472,6 +494,18 @@ export const MetalCalculatorView: React.FC<MetalCalculatorViewProps> = ({ metal,
               {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? t.common.copied : t.common.copy}</span>
             </button>
+
+            {onCreateReceipt && (
+              <button
+                type="button"
+                disabled={totalGrams <= 0}
+                onClick={handleCreateReceipt}
+                className="py-3 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 disabled:opacity-40 text-emerald-300 border border-emerald-500/30 text-sm font-semibold inline-flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <Receipt className="w-4 h-4" />
+                <span>{lang === 'bn' ? 'রিসিট তৈরি' : 'Create Slip'}</span>
+              </button>
+            )}
 
             <button
               type="button"
