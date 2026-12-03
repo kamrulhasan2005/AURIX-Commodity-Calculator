@@ -51,7 +51,7 @@ const MOBILE_BOTTOM_ITEMS: NavSection[] = [
   'dashboard',
   'gold-calculator',
   'silver-calculator',
-  'weight-converter',
+  'receipt',
   'stock',
 ];
 
@@ -107,7 +107,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
           </div>
         </div>
 
-        <nav className="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Main navigation">
+        <nav className="flex-1 overflow-y-auto p-3 space-y-0.5" aria-label="Main navigation">
           {NAV_ITEMS.map(({ id, icon: Icon }) => {
             const active = activeSection === id;
             return (
@@ -115,7 +115,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
                 key={id}
                 type="button"
                 onClick={() => handleSelect(id)}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer ${
+                className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-medium transition cursor-pointer ${
                   active
                     ? 'bg-gradient-to-r from-[#D4AF37] to-[#B38B22] text-[#0A0A0C] font-semibold shadow-md shadow-[#D4AF37]/20'
                     : 'text-[#CBD5E1] hover:bg-[#18181F] hover:text-[#F8E7A6]'

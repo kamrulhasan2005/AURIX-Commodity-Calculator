@@ -6,6 +6,7 @@ import {
   Info,
   Languages,
   Palette,
+  Receipt,
   Scale,
   Settings,
   Sparkles,
@@ -166,6 +167,14 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onNavigate }) => {
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{t.nav['silver-price']}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('receipt')}
+                className="px-3.5 py-2 rounded-xl bg-[#15151C] hover:bg-[#D4AF37]/20 text-emerald-300 border border-emerald-500/25 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Receipt className="w-3.5 h-3.5" />
+                <span>{t.nav.receipt}</span>
               </button>
               <button
                 type="button"
